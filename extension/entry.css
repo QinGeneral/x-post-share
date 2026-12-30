@@ -1,0 +1,39 @@
+button[data-shitie="share"] {
+  all: initial;
+  display: inline-flex;
+  position: relative;
+  z-index: 1;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  align-self: center;
+  align-items: center;
+  justify-content: center;
+  margin: -5px 0 -5px 5px;
+  color: inherit;
+  opacity: .78;
+  cursor: pointer;
+  border-radius: 50%;
+  transition: background-color 120ms, color 120ms;
+  -webkit-tap-highlight-color: transparent;
+}
+button[data-shitie="share"]:hover,
+button[data-shitie="share"]:focus-visible {
+  opacity: 1;
+  color: #107744;
+  background-color: #d9f5df;
+}
+button[data-shitie="share"]:focus-visible { outline: 2px solid #3f8964; }
+button[data-shitie="share"] svg { width: 20px; height: 20px; pointer-events: none; }
+button[data-shitie="share"][data-floating] {
+  position: fixed;
+  width: 42px;
+  height: 42px;
+  bottom: 24px;
+  right: 24px;
+  z-index: 10000;
+  color: #fff;
+  opacity: 1;
+  background-color: #075021;
+  box-shadow: 0 3px 17px #11231433;
+}

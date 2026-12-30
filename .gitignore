@@ -1,0 +1,15 @@
+.DS_Store
+Thumbs.db
+*.log
+.env
+.env.*
+.venv/
+__pycache__/
+node_modules/
+dist/
+*.crx
+*.pem
+*.key
+*.zip
+playwright-report/
+test-results/

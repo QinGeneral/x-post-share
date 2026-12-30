@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "拾帖 · X / Twitter 分享",
+  "version": "1.2.0",
+  "description": "把 X / Twitter 帖子和长文排成分享图片或 Markdown。支持 OpenTranslate 的中文译文与中英对照，可选段、分页和打包保存。",
+  "minimum_chrome_version": "111",
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "action": {
+    "default_title": "拾帖 · 分享当前帖子",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/16.png",
+      "32": "icons/32.png"
+    }
+  },
+  "permissions": ["storage", "activeTab", "scripting"],
+  "content_scripts": [{
+    "matches": [
+      "https://x.com/*",
+      "https://www.x.com/*",
+      "https://mobile.x.com/*",
+      "https://twitter.com/*",
+      "https://www.twitter.com/*",
+      "https://mobile.twitter.com/*"
+    ],
+    "css": ["entry.css"],
+    "js": ["model.js", "extract.js", "translate.js", "cards.js", "archive.js", "styles.js", "panel.js", "content.js"],
+    "run_at": "document_idle"
+  }]
+}
