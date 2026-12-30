@@ -2,12 +2,12 @@
 
 从当前网页的一条帖子或一篇 X 文章生成 Markdown 和排版后的 PNG。可只分享选中的几段，支持长图、多页导出和本地 ZIP 打包。配合 [OpenTranslate](https://github.com/QinGeneral/OpenTranslate) 可自动翻译全文，导出中文或中英对照。
 
-[图片示例](examples/分享示例.png) · [Markdown 示例](examples/分享示例.md)
+[下载最新安装包](https://github.com/QinGeneral/x-post-share/releases/latest) · [图片示例](examples/分享示例.png) · [Markdown 示例](examples/分享示例.md)
 
 ## 安装到 Chrome
 
-1. 下载或克隆本仓库。在 Chrome 地址栏输入 `chrome://extensions/`，打开右上角的「开发者模式」。
-2. 点击「加载已解压的扩展程序」。单独使用拾帖时，直接选择源码中的 `extension/` 文件夹即可。需要自动翻译全文时，请按下方说明安装两个插件的配套版本。
+1. 在 [Releases](https://github.com/QinGeneral/x-post-share/releases/latest) 的 Assets 中下载 `Shitie-版本号.zip` 并解压。GitHub 自动生成的 Source code 压缩包供开发使用。
+2. 在 Chrome 地址栏输入 `chrome://extensions/`，开启「开发者模式」，点击「加载已解压的扩展程序」，选择解压后直接包含 `manifest.json` 的文件夹。
 3. 刷新已经打开的 X 标签页。在含有正文的帖子下方，点击原有分享图标右边的 **双引号**，就能预览。
 4. 也可将「拾帖」固定到工具栏。帖子详情页优先打开原帖，信息流中优先打开选中文字所在的帖子，否则选靠近屏幕中央的一条。
 
@@ -17,18 +17,13 @@ Dia 用户可在 `dia://extensions/` 中管理扩展。
 
 ### 配套安装自动翻译
 
-两个插件通过固定的扩展 ID 识别对方。新安装时，在各仓库根目录用 Python 3 运行下列命令，只需要标准库。
-
-| 仓库 | 运行命令 | 在浏览器中加载 |
-| --- | --- | --- |
-| 拾帖 | `python3 tools/package.py` | 解压 `dist/Shitie-1.2.0.zip` 后包含 `manifest.json` 的目录 |
-| [OpenTranslate](https://github.com/QinGeneral/OpenTranslate) | `python3 tools/package_extension.py` | `dist/OpenTranslate-1.4.1/` |
+两个插件通过固定的扩展 ID 识别对方。请在同一个浏览器配置中加载两个 Release 的 ZIP 解压目录。安装拾帖后，从 [OpenTranslate Releases](https://github.com/QinGeneral/OpenTranslate/releases/latest) 下载 `OpenTranslate-版本号.zip`，按上面的方式解压并加载。无需在本机运行打包脚本。
 
 每个插件只启用一个副本。原先直接加载源码的用户请注意，扩展 ID 改变时浏览器会为新副本分配独立的设置和缓存。请保留原副本，确认新副本配置可用后再决定是否移除。
 
 ## 分享 OpenTranslate 译文
 
-在同一浏览器配置中启用拾帖 1.2.0 和 OpenTranslate 1.4.1，先在 OpenTranslate 中配置好翻译服务。打开完整的 X 文章，在拾帖的「分享语言」中选择「仅中文译文」或「中英对照」即可自动翻译全文，无需先打开网页翻译，也无需滚动到文末。默认预览原文，打开面板或只导出原文不会请求模型。
+自动翻译需要拾帖 1.2.0 及以上和 OpenTranslate 1.4.1 及以上。先在 OpenTranslate 中配置好翻译服务。打开完整的 X 文章，在拾帖的「分享语言」中选择「仅中文译文」或「中英对照」即可自动翻译全文，无需先打开网页翻译，也无需滚动到文末。默认预览原文，打开面板或只导出原文不会请求模型。
 
 - **原文**　去除 OpenTranslate 插入的译文和提示，保留原有标题、正文和链接。
 - **仅中文译文**　使用已经完成的中文翻译，保留原本就是中文的段落和代码。署名和原帖链接可分别关闭。译文来自 OpenTranslate 的纯文本，原文内的链接和强调样式不会套用到译文上。
@@ -70,4 +65,8 @@ python3 tools/package.py
 
 发布前在独立的 Chrome 测试配置加载 `extension/`，分别检查普通帖子、长文、专注模式以及动态插入的新帖子。核对链接与换行、选段切换、剪贴板内容和文件、分页顺序及 ZIP 解压，并检查窄窗口下按钮可见。
 
-联测使用 `node test/translate.cjs`，用 `EXTENSION` 和 `OPENTRANSLATE` 指定两个解压目录。测试使用临时浏览器配置和仅监听本机的模拟翻译服务。若在其他机器或其他路径安装，请用两个配套的 ZIP 解压版，分别运行各项目的 `python3 tools/package.py` 和 `python3 tools/package_extension.py` 可重建。安装包会写入固定的公开标识密钥，确保解压后两个插件仍能识别对方。直接移动源码目录会导致开发版扩展 ID 改变。
+联测使用 `node test/translate.cjs`，用 `EXTENSION` 和 `OPENTRANSLATE` 指定两个解压目录。测试使用临时浏览器配置和仅监听本机的模拟翻译服务。可分别在两个仓库运行 `python3 tools/package.py` 和 `python3 tools/package_extension.py` 重建安装包。安装包内的公开密钥保证扩展 ID 固定。直接加载源码中的 `extension/` 目录时，开发版 ID 会随路径变化。
+
+## 自动打包与发布
+
+推送到 `main` 或在 [Actions](https://github.com/QinGeneral/x-post-share/actions/workflows/release.yml) 手动运行工作流，都会执行单元测试并生成 ZIP，构建产物保留 14 天。正式发布时，先更新 `extension/manifest.json` 中的 `version`，再为对应提交推送 `v版本号` 标签。工作流会核对版本，发布含 ZIP 和 SHA-256 校验文件的 GitHub Release，并下载附件核验。
